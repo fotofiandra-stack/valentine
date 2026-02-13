@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Love Story // 2026</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fdfaf7; color: #1a1a1a; overflow-x: hidden; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .cute { font-family: 'Dancing Script', cursive; }
+
+        #canvas-ambient { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 0; }
+
+        /* MUSIC PLAYER */
+        .music-toggle {
+            position: fixed; bottom: 30px; right: 30px; z-index: 100;
+            background: white; border: 1px solid #8E2424; color: #8E2424;
+            padding: 12px; rounded: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer; transition: all 0.3s;
+        }
+        .music-toggle:hover { background: #8E2424; color: white; }
+
+        /* BIG ENVELOPE STYLING */
+        .envelope-wrapper { 
+            position: relative; width: 100%; max-width: 500px; height: 300px; 
+            background: #8E2424; margin: auto; cursor: pointer; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); transition: transform 0.3s;
+            border-radius: 4px;
+        }
+        .envelope-top { 
+            position: absolute; top: 0; left: 0; width: 0; height: 0; 
+            border-left: 250px solid transparent; border-right: 250px solid transparent; 
+            border-top: 150px solid #6d1b1b; z-index: 4; transition: all 0.6s; transform-origin: top; 
+        }
+        .envelope-body { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: #8E2424; z-index: 3; }
+        .envelope-inside { position: absolute; bottom: 0; left: 0; width: 100%; height: 95%; background: #a42a2a; z-index: 2; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        
+        /* Rose Ornaments on Envelope */
+        .rose-decor { position: absolute; font-size: 24px; z-index: 6; }
+        
+        .letter { 
+            position: absolute; bottom: 10px; left: 5%; width: 90%; height: 85%; 
+            background: white; z-index: 1; transition: all 0.8s ease-in-out; 
+            padding: 30px; text-align: center; border: 1px solid #fecaca;
+        }
+        
+        /* Opened State */
+        .envelope-wrapper.open .envelope-top { transform: rotateX(180deg); z-index: 0; }
+        .envelope-wrapper.open .letter { transform: translateY(-180px); z-index: 5; height: 380px; }
+
+        .swiper { width: 100%; max-width: 320px; height: 420px; }
+        .swiper-slide { background: white; border: 12px solid white; border-bottom: 60px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="canvas-ambient"></canvas>
+
+    <div class="music-toggle" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <audio id="bgMusic" loop>
+            <source src="audio/music.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section class="h-screen flex flex-col items-center justify-center text-center relative z-10 px-6">
+        <div data-aos="fade-up" data-aos-duration="2000">
+            <span class="uppercase tracking-[0.5em] text-[10px] text-gray-400 mb-4 block">February 14, 2026</span>
+            <h1 class="serif text-5xl md:text-8xl italic text-[#8E2424] mb-6">Truly, Madly, Deeply.</h1>
+            <p class="text-sm font-light tracking-widest text-gray-500 uppercase">A Chapter for Keyla Audrina Yordan</p>
+        </div>
+    </section>
+
+    <section class="py-20 flex justify-center px-6 relative z-10 bg-white/30 backdrop-blur-sm">
+        <div class="max-w-2xl w-full text-center">
+            <p id="typewriter" class="serif text-2xl md:text-4xl italic leading-relaxed text-gray-800"></p>
+        </div>
+    </section>
+
+    <section class="py-32 relative z-10">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+            <div data-aos="fade-right">
+                <h2 class="serif text-4xl italic mb-8">Our Journey Wrapped.</h2>
+                <div class="space-y-6 text-gray-600 font-light leading-relaxed">
+                    <p>Kita telah melewati banyak hal. Dari tawa yang tak ada habisnya hingga diam yang saling memahami.</p>
+                    <div class="grid grid-cols-2 gap-4 pt-6">
+                        <div class="p-6 bg-white border border-stone-100 rounded-lg shadow-sm">
+                            <p class="text-3xl serif text-[#8E2424]">∞</p>
+                            <p class="text-[10px] uppercase tracking-widest opacity-50">Days of Love</p>
+                        </div>
+                        <div class="p-6 bg-white border border-stone-100 rounded-lg shadow-sm">
+                            <p class="text-3xl serif text-[#8E2424]">∞</p>
+                            <p class="text-[10px] uppercase tracking-widest opacity-50">Memories Made</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="zoom-in" class="flex justify-center">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="assets/1.jpg" class="w-full h-full object-cover"></div>
+                        <div class="swiper-slide"><img src="assets/2.jpg" class="w-full h-full object-cover"></div>
+                        <div class="swiper-slide"><img src="assets/3.png" class="w-full h-full object-cover"></div>
+                        <div class="swiper-slide"><img src="assets/4.jpg" class="w-full h-full object-cover"></div>
+                        <div class="swiper-slide"><img src="assets/5.jpg" class="w-full h-full object-cover"></div>
+                        <div class="swiper-slide"><img src="assets/6.jpg" class="w-full h-full object-cover"></div>
+                        <div class="swiper-slide"><img src="assets/7.jpg" class="w-full h-full object-cover"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-40 bg-[#1a1a1a] text-white flex flex-col items-center justify-center">
+        <div id="lock-section" class="text-center px-6" data-aos="fade-up">
+            <p class="text-[10px] uppercase tracking-[0.5em] text-gray-500 mb-10">Security Check</p>
+            <h3 class="serif text-3xl italic mb-8">The Final Surprise is Locked.</h3>
+            <input type="text" id="passcode" class="bg-transparent border-b border-white/20 py-4 text-center text-2xl focus:outline-none focus:border-pink-400 transition-all serif italic w-64" placeholder="Password rahasia kita?">
+            <br>
+            <button onclick="checkPass()" class="mt-12 px-12 py-3 border border-white/20 hover:border-pink-400 hover:text-pink-400 transition text-[10px] uppercase tracking-widest">Verify Identity</button>
+        </div>
+
+        <div id="envelope-section" class="hidden w-full flex flex-col items-center">
+            <h2 class="serif text-3xl italic text-pink-200 mb-20 animate-pulse">Tap the Envelope to Open</h2>
+            
+            <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+                <div class="rose-decor" style="top:-10px; left:-10px;">🌹</div>
+                <div class="rose-decor" style="top:-10px; right:-10px;">🌹</div>
+                
+                <div class="envelope-top"></div>
+                <div class="envelope-body flex items-center justify-center">
+                    <span class="cute text-white text-3xl opacity-40">Happy Valentine</span>
+                </div>
+                <div class="envelope-inside"></div>
+                <div class="letter">
+                    <div class="flex justify-between items-center px-4 mb-4">
+                        <span class="text-xl">🌹</span>
+                        <h4 class="serif text-2xl text-[#8E2424] italic">Dinner Invitation</h4>
+                        <span class="text-xl">🌹</span>
+                    </div>
+                    <div class="w-16 h-[1px] bg-red-100 mx-auto mb-6"></div>
+                    <p class="text-gray-600 text-sm leading-relaxed font-light mb-8">
+                        "Terima kasih telah menjadi salah satu hal yang aku syukuri selama ini. Kita buat memori yang indah pada malam nanti yaa sayangkuu."
+                    </p>
+                    <div class="border-y border-dashed border-red-100 py-4 mb-6">
+                        <p class="font-bold text-xs uppercase tracking-[0.3em] text-black"> Wednesday, 18 Feb  // 18.00 PM</p>
+                    </div>
+                    <p class="cute text-3xl text-pink-400">See you soon, babyyy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-[9px] uppercase tracking-[0.5em] text-gray-400 bg-white">
+        Created with Love // 2026
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typeit@8.7.1/dist/index.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        AOS.init();
+
+        // 1. MUSIC PLAYER
+        const music = document.getElementById('bgMusic');
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            if (music.paused) {
+                music.play();
+                icon.innerText = "⏸️";
+            } else {
+                music.pause();
+                icon.innerText = "🎵";
+            }
+        }
+
+        // 2. TYPEWRITER EFFECT
+        new TypeIt("#typewriter", {
+            strings: ["Di hari yang spesial ini,", "Aku ingin kamu tahu satu hal...", "Kamu adalah kisah terbaik dalam hidupku.", "Happy Valentine, Keyla."],
+            speed: 60,
+            waitUntilVisible: true,
+        }).go();
+
+        // 3. AMBIENT PARTICLES
+        const canvas = document.getElementById('canvas-ambient');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedY = Math.random() * 0.3;
+                this.opacity = Math.random();
+            }
+            update() {
+                this.y -= this.speedY;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(142, 36, 36, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < 40; i++) particles.push(new Particle());
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 4. SWIPER
+        new Swiper(".mySwiper", { effect: "cards", grabCursor: true });
+
+        // 5. PASSCODE CHECK
+        function checkPass() {
+            const code = document.getElementById('passcode').value.toLowerCase();
+            if(code === "sayangku cintaku cantiknya aku") { // GANTI KODE DI SINI
+                document.getElementById('lock-section').classList.add('hidden');
+                document.getElementById('envelope-section').classList.remove('hidden');
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }
+        }
+
+        // 6. ENVELOPE & INTENSE LOVE RAIN
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            if(!env.classList.contains('open')) {
+                env.classList.add('open');
+                
+                // INTENSE LOVE RAIN (Jauh lebih banyak & besar)
+                const duration = 10 * 1000;
+                const animationEnd = Date.now() + duration;
+                const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0, shapes: ['heart'], colors: ['#ff0000', '#ff69b4', '#ff1493', '#8E2424'] };
+
+                function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+                const interval = setInterval(function() {
+                    const timeLeft = animationEnd - Date.now();
+                    if (timeLeft <= 0) return clearInterval(interval);
+
+                    const particleCount = 50 * (timeLeft / duration);
+                    
+                    // Rain from the sky
+                    confetti(Object.assign({}, defaults, { 
+                        particleCount, 
+                        origin: { x: randomInRange(0.1, 0.9), y: Math.random() - 0.2 },
+                        scalar: randomInRange(1.5, 2.5) // Ukuran hati lebih besar
+                    }));
+                }, 250);
+            }
+        }
+    </script>
+</body>
+</html>
